@@ -42,11 +42,11 @@ RUN if [ "$TARGETPLATFORM" != "linux/amd64" ] && [ "$TARGETPLATFORM" != "linux/a
 ENV ARCH=${TARGETPLATFORM#linux/}
 
 # Download rancherd
-ARG RANCHERD_VERSION=v0.10.0-rc3
+ARG RANCHERD_VERSION=v0.10.0-rc4
 RUN curl -o /usr/bin/rancherd -sSfL "https://github.com/harvester/rancherd/releases/download/${RANCHERD_VERSION}/rancherd-${ARCH}" && \
     case "${ARCH}" in \
-        amd64) EXPECTED_HASH="a59bf6825cf00137c46aaa2b82a438f57cddf5ede19474ea8f24a65dc4ee84af" ;; \
-        arm64) EXPECTED_HASH="0879037ca40b726103a23550020cecec85bc528f00484e7ed2ba79d484308fc2" ;; \
+        amd64) EXPECTED_HASH="b49f61389c1f3dd876f1b81127e6baedfe38aa1e689ef7f5f7325e97f253188a" ;; \
+        arm64) EXPECTED_HASH="6625eb9e10f60a522109811fa3232dde9b8dc55adaf90c961b614e9ff8a8f36c" ;; \
     esac && \
     echo "${EXPECTED_HASH}  /usr/bin/rancherd" | sha256sum -c - && \
     chmod 0755 /usr/bin/rancherd
